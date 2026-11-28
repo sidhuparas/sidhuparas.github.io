@@ -559,8 +559,6 @@ p { margin: 0 0 1rem; }
 .ranking-placements div + div { border-left: 1px solid var(--ranking-rule); }
 .ranking-placements dt { color: var(--ranking-muted); font: 600 0.9375rem/1.5 var(--sans); }
 .ranking-placements dd { margin: 0; font-size: clamp(2.25rem, 6vw, 3.75rem); line-height: 1.1; }
-.ranking-distinction { line-height: 1.4; }
-
 .achievement-quote {
   margin: 1.1rem 0 0;
   padding-left: 0.9rem;
