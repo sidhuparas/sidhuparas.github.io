@@ -51,7 +51,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 /* Homepage */
 .homepage {
   max-width: none;
-  padding: clamp(1.7rem, 4vw, 3.5rem) clamp(1.15rem, max(5vw, 10vw - 2rem), 9rem) 0;
+  padding: clamp(1.7rem, 4vw, 3.5rem) clamp(1.15rem, max(5vw, 12vw - 2.4rem), 10.8rem) 0;
 }
 
 .hero {
@@ -75,13 +75,13 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .hero-nav a:not(.btn) { color: #8a3d1d; }
 
 .portrait {
-  position: relative;
-  width: clamp(4.5rem, 9vw, 7.5rem);
+  width: clamp(7rem, 17vw, 13.5rem);
   aspect-ratio: 1;
+  padding: 4px;
+  border: 1px solid #bd8e75;
   border-radius: 50%;
-  padding: 5px;
-  background: conic-gradient(from 210deg, var(--accent), #e2a07c, #a7b9a1, var(--accent));
-  box-shadow: 0 20px 45px -20px rgba(90, 45, 20, 0.45);
+  background: var(--bg);
+  box-shadow: 0 12px 30px -18px rgba(90, 45, 20, 0.4);
 }
 
 .portrait img {
@@ -89,8 +89,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid var(--bg);
+  object-fit: contain;
 }
 
 h1 {
@@ -172,7 +171,7 @@ p { margin: 0 0 1rem; }
 .spotlight-slide {
   grid-area: 1 / 1;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  min-height: clamp(19rem, 30vw, 27rem);
+  min-height: clamp(15rem, 24vw, 20rem);
 }
 
 .spotlight-slide:not([hidden]),
@@ -181,17 +180,17 @@ p { margin: 0 0 1rem; }
 
 .spotlight-copy {
   align-self: center;
-  padding: clamp(1.4rem, 3vw, 3.25rem) clamp(1.5rem, 4.75vw, 5rem);
+  padding: clamp(1.1rem, 2.2vw, 2rem) clamp(1.25rem, 3.5vw, 3.5rem);
 }
 
-.spotlight-copy p { max-width: 40ch; margin: 0; color: #e8d8cc; }
+.spotlight-copy p { max-width: 46ch; margin: 0; color: #e8d8cc; font-size: 1rem; line-height: 1.5; }
 
 .spotlight-copy .spotlight-publication {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.25rem 0.8rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.65rem;
   color: #ffd5bc;
   font: 700 0.9375rem/1.5 var(--sans);
 }
@@ -199,17 +198,17 @@ p { margin: 0 0 1rem; }
 .spotlight-publication span { color: #d8bcb0; font-weight: 400; }
 
 .spotlight-slide h3 {
-  max-width: 17ch;
+  max-width: 23ch;
   margin-bottom: 0.65rem;
-  font-size: clamp(2rem, 4.8vw, 4.25rem);
-  line-height: 1.02;
+  font-size: clamp(1.8rem, 3.3vw, 3rem);
+  line-height: 1.1;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .spotlight-story {
   display: inline-block;
-  margin-top: 1.35rem;
+  margin-top: 0.85rem;
   padding: 0.65rem 1rem;
   border-radius: 999px;
   background: #f3d2be;
@@ -227,7 +226,7 @@ p { margin: 0 0 1rem; }
   align-items: center;
   gap: 0.75rem;
   margin: 0;
-  padding: clamp(1rem, 3vw, 3rem);
+  padding: clamp(0.85rem, 2vw, 1.75rem);
   background: radial-gradient(ellipse at 55% 35%, #fbe5d1, #cc9276);
   color: #2d211b;
 }
@@ -242,12 +241,12 @@ p { margin: 0 0 1rem; }
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: clamp(13rem, 23vw, 21rem);
+  max-height: clamp(10rem, 18vw, 15rem);
   border-radius: 0.6rem;
   box-shadow: 0 18px 38px -16px rgba(45, 28, 20, 0.55);
 }
 
-.spotlight-media--portrait img { max-height: clamp(12rem, 20vw, 18rem); }
+.spotlight-media--portrait img { max-height: clamp(9rem, 15vw, 13rem); }
 .spotlight-media figcaption { font: 600 0.875rem/1.5 var(--sans); text-align: center; }
 
 .spotlight-ranks {
@@ -262,12 +261,12 @@ p { margin: 0 0 1rem; }
 .spotlight-ranks div { padding: clamp(0.65rem, 2vw, 1.5rem) 0.2rem; }
 .spotlight-ranks div + div { border-left: 1px solid #819782; }
 .spotlight-ranks dt { font: 700 0.9375rem/1.5 var(--sans); }
-.spotlight-ranks dd { margin: 0; font-size: clamp(1.75rem, 4.5vw, 4.25rem); line-height: 1.1; }
+.spotlight-ranks dd { margin: 0; font-size: clamp(1.75rem, 3.75vw, 3.25rem); line-height: 1.1; }
 
 .spotlight-media blockquote {
   max-width: 19ch;
   margin: 0;
-  font-size: clamp(1.55rem, 3.65vw, 3.2rem);
+  font-size: clamp(1.4rem, 2.85vw, 2.4rem);
   font-style: italic;
   line-height: 1.16;
   text-align: center;
@@ -744,22 +743,28 @@ footer {
   }
 }
 
-@media (max-width: 42rem) {
+@media (max-width: 68rem) {
   .hero { grid-template-columns: auto minmax(0, 1fr); row-gap: 0.75rem; }
+  .hero-nav {
+    grid-column: 2;
+    flex-flow: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 42rem) {
   .hero h1 { font-size: clamp(2rem, 8vw, 3rem); }
   .hero .lede { font-size: 1rem; }
-  .hero-nav { grid-column: 1 / -1; justify-content: flex-start; }
+  .hero-nav { grid-column: 1 / -1; }
   .timeline-entry, .timeline-role, .project-grid { grid-template-columns: minmax(0, 1fr); }
   .timeline-role + .timeline-role { margin-top: 1rem; }
   .spotlight-slide { grid-template-columns: minmax(0, 1fr); }
   .spotlight-copy { padding: 1.15rem; }
-  .spotlight-copy p { font-size: 1rem; line-height: 1.5; }
-  .spotlight-copy .spotlight-publication { margin-bottom: 0.65rem; font-size: 0.875rem; }
-  .spotlight-slide h3 { max-width: none; font-size: clamp(1.8rem, 6.8vw, 2.5rem); }
-  .spotlight-story { margin-top: 0.85rem; }
-  .spotlight-media { min-height: 11.5rem; }
-  .spotlight-media img { max-height: 10rem; }
-  .spotlight-media--portrait img { max-height: 9rem; }
+  .spotlight-copy .spotlight-publication { font-size: 0.875rem; }
+  .spotlight-slide h3 { font-size: clamp(1.55rem, 5.8vw, 2.125rem); }
+  .spotlight-media { min-height: 9.5rem; }
+  .spotlight-media img { max-height: 8rem; }
+  .spotlight-media--portrait img { max-height: 7rem; }
   .spotlight-dots button { min-width: 1.5rem; }
 }
 
