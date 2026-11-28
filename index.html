@@ -13,6 +13,7 @@
   <meta property="og:image" content="https://sidhuparas.github.io/paras.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23b4532a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='36' fill='%23fbf8f3'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <script src="achievements-carousel.js" defer></script>
 </head>
 <body>
   <div class="backdrop" aria-hidden="true"></div>
@@ -29,6 +30,7 @@
         <div class="actions">
           <a class="btn btn-primary" href="https://www.linkedin.com/in/paras-sidhu/" rel="noopener">Connect on LinkedIn</a>
           <a class="btn btn-ghost" href="#work">See my work</a>
+          <a class="btn btn-ghost" href="achievements/">Achievements</a>
         </div>
       </div>
     </header>
@@ -65,14 +67,47 @@
       </div>
     </section>
 
-    <section class="featured reveal" aria-labelledby="press">
-      <h2 id="press">As featured in</h2>
-      <ul class="press">
-        <li>Computer Active</li>
-        <li aria-hidden="true" class="dot">&middot;</li>
-        <li>PC Gamer</li>
-      </ul>
-      <p class="press-note">International technology magazines</p>
+    <section class="featured reveal" aria-labelledby="press" data-achievements-carousel>
+      <h2 id="press">Featured achievements</h2>
+      <div class="spotlight">
+        <div class="spotlight-slides" id="achievement-slides">
+          <article class="spotlight-slide">
+            <p class="spotlight-publication">Computeractive</p>
+            <h3><a href="achievements/#fixwin-reader-ranking">FixWin ranked No. 1</a></h3>
+            <p>FixWin topped the magazine’s reader rankings for free software in 2023.</p>
+          </article>
+          <article class="spotlight-slide" hidden>
+            <p class="spotlight-publication">Computeractive</p>
+            <h3><a href="achievements/#fixwin-cover-feature">Eight pages of Windows fixes</a></h3>
+            <p>FixWin was at the centre of the magazine’s cover guide to repairing common Windows problems.</p>
+          </article>
+          <article class="spotlight-slide" hidden>
+            <p class="spotlight-publication">Computeractive</p>
+            <h3><a href="achievements/#tweaker-reader-rankings">Two years in readers’ Top 10</a></h3>
+            <p>Ultimate Windows Tweaker was the only program to make the magazine’s Top 10 in both 2020 and 2021.</p>
+          </article>
+          <article class="spotlight-slide" hidden>
+            <p class="spotlight-publication">Computerworld</p>
+            <h3><a href="achievements/#computerworld-review">A standout Windows 10 tweaker</a></h3>
+            <p>Preston Gralla called Ultimate Windows Tweaker 4 the best free tool for making Windows 10 your own.</p>
+          </article>
+          <article class="spotlight-slide" hidden>
+            <p class="spotlight-publication">Futura Sciences</p>
+            <h3><a href="achievements/#futura-recognition">FixWin’s developer, named in Futura</a></h3>
+            <p>Technology journalist and biographer Daniel Ichbiah credited me by name for developing FixWin.</p>
+          </article>
+        </div>
+        <div class="spotlight-footer">
+          <a href="achievements/">View all achievements</a>
+          <div class="spotlight-controls" role="group" aria-label="Achievement carousel controls" hidden>
+            <span class="spotlight-position" aria-hidden="true"></span>
+            <button type="button" data-carousel-action="toggle" aria-controls="achievement-slides">Pause</button>
+            <button type="button" data-carousel-action="previous" aria-controls="achievement-slides" aria-label="Previous achievement">Previous</button>
+            <button type="button" data-carousel-action="next" aria-controls="achievement-slides" aria-label="Next achievement">Next</button>
+            <span class="spotlight-announcement" role="status"></span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="contact reveal" aria-labelledby="say-hi">
