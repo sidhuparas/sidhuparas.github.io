@@ -4,9 +4,7 @@ const slideGroup = carousel.querySelector('.spotlight-slides');
 const slides = [...slideGroup.querySelectorAll('.spotlight-slide')];
 const controls = carousel.querySelector('.spotlight-controls');
 const toggle = controls.querySelector('[data-carousel-action="toggle"]');
-const previous = controls.querySelector('[data-carousel-action="previous"]');
-const next = controls.querySelector('[data-carousel-action="next"]');
-const position = controls.querySelector('.spotlight-position');
+const dotGroup = controls.querySelector('.spotlight-dots');
 const announcement = controls.querySelector('.spotlight-announcement');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const interval = 4500;
@@ -14,14 +12,13 @@ const interval = 4500;
 let current = 0;
 let playing = !reducedMotion.matches;
 let inView = false;
-let pointerOver = spotlight.matches(':hover');
 let timer;
 
 function updateTimer() {
   window.clearTimeout(timer);
-  if (playing && inView && !pointerOver && !document.hidden) {
+  if (playing && inView && !document.hidden) {
     timer = window.setTimeout(() => {
-      showSlide(1);
+      showSlide((current + 1) % slides.length);
       updateTimer();
     }, interval);
   }
@@ -34,37 +31,33 @@ function setPlaying(value) {
   updateTimer();
 }
 
-function updatePosition() {
-  position.textContent = `${current + 1} of ${slides.length}`;
-}
-
-function showSlide(direction) {
+function showSlide(index) {
+  if (index === current) return;
   slides[current].hidden = true;
-  current = (current + direction + slides.length) % slides.length;
+  dots[current].removeAttribute('aria-current');
+  current = index;
   slides[current].hidden = false;
-  updatePosition();
+  dots[current].setAttribute('aria-current', 'true');
 }
 
-function selectSlide(direction) {
-  setPlaying(false);
-  showSlide(direction);
-  announcement.textContent = `${position.textContent}. ${slides[current].querySelector('h3').textContent}`;
-}
+const dots = slides.map((slide, index) => {
+  const title = slide.querySelector('h3').textContent;
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.setAttribute('aria-label', `Show achievement ${index + 1} of ${slides.length}. ${title}`);
+  dot.setAttribute('aria-controls', slideGroup.id);
+  dot.addEventListener('click', () => {
+    setPlaying(false);
+    showSlide(index);
+    announcement.textContent = `${index + 1} of ${slides.length}. ${title}`;
+  });
+  return dot;
+});
+
+dots[current].setAttribute('aria-current', 'true');
+dotGroup.append(...dots);
 
 toggle.addEventListener('click', () => setPlaying(!playing));
-previous.addEventListener('click', () => selectSlide(-1));
-next.addEventListener('click', () => selectSlide(1));
-
-spotlight.addEventListener('pointerenter', (event) => {
-  if (event.pointerType === 'touch') return;
-  pointerOver = true;
-  updateTimer();
-});
-
-spotlight.addEventListener('pointerleave', () => {
-  pointerOver = false;
-  updateTimer();
-});
 
 spotlight.addEventListener('focusin', (event) => {
   if (event.target !== toggle) setPlaying(false);
@@ -77,7 +70,6 @@ reducedMotion.addEventListener('change', (event) => {
 
 carousel.setAttribute('aria-roledescription', 'carousel');
 slideGroup.classList.add('is-ready');
-updatePosition();
 setPlaying(playing);
 controls.hidden = false;
 
